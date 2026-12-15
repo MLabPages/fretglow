@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1b111a" />
+      <stop offset="100%" stop-color="#09070a" />
+    </linearGradient>
+    <linearGradient id="fire" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff2a54" />
+      <stop offset="55%" stop-color="#ff6b00" />
+      <stop offset="100%" stop-color="#ffb800" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)" />
+  <rect x="20" y="20" width="472" height="472" rx="96" fill="none" stroke="#ffb800" stroke-width="10" stroke-opacity="0.7" />
+  <!-- Stylized Guitar Pick + Lightning Bolt -->
+  <path d="M256 78 C355 78 416 140 416 228 C416 332 320 420 256 444 C192 420 96 332 96 228 C96 140 157 78 256 78 Z" fill="url(#fire)" />
+  <polygon points="274,132 184,274 252,274 234,386 332,232 262,232" fill="#09070a" />
+</svg>

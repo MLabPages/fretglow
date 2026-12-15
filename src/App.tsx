@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   Activity,
   Award,
@@ -17,6 +17,12 @@ import {
 import { BadgeEmblem } from './components/BadgeEmblem';
 import { SparkCanvas } from './components/SparkCanvas';
 import { InstallAppButton } from './components/InstallAppButton';
+import { SyncAccountModal } from './components/SyncAccountModal';
+import {
+  CloudAuthSession,
+  loadAuthSession,
+  syncProgressToCloud,
+} from './state/cloudSync';
 import { LESSONS } from './data/lessons';
 import { Lesson, UserProgress, getLevelFromXp } from './types';
 import {
@@ -43,6 +49,38 @@ export function App() {
   const [tab, setTab] = useState<NavTab>('roadmap');
   const [activeLesson, setActiveLesson] = useState<Lesson | null>(null);
   const [progress, setProgress] = useState<UserProgress>(() => loadProgress());
+  const [authSession, setAuthSession] = useState<CloudAuthSession | null>(() => loadAuthSession());
+  const [syncing, setSyncing] = useState(false);
+
+  // Sync on initial load if already logged in
+  useEffect(() => {
+    if (!authSession) return;
+    let cancelled = false;
+    setSyncing(true);
+    syncProgressToCloud(authSession, progress).then((res) => {
+      if (!cancelled && res?.progress) {
+        saveProgress(res.progress);
+        setProgress(res.progress);
+      }
+      if (!cancelled) setSyncing(false);
+    });
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [authSession?.token]);
+
+  const triggerCloudSync = (nextProgress: UserProgress) => {
+    if (!authSession) return;
+    setSyncing(true);
+    syncProgressToCloud(authSession, nextProgress).then((res) => {
+      if (res?.progress) {
+        saveProgress(res.progress);
+        setProgress(res.progress);
+      }
+      setSyncing(false);
+    });
+  };
 
   const levelInfo = useMemo(() => getLevelFromXp(progress.xp), [progress.xp]);
 
@@ -83,6 +121,7 @@ export function App() {
   }) => {
     const applied = applySessionResult(progress, result);
     setProgress(applied.next);
+    triggerCloudSync(applied.next);
     return {
       earnedXp: applied.earnedXp,
       newBadges: applied.newBadges,
@@ -99,6 +138,7 @@ export function App() {
       };
       saveProgress(next);
       setProgress(next);
+      triggerCloudSync(next);
     }
   };
 
@@ -156,6 +196,18 @@ export function App() {
 
         {/* Player Level & Streak Pill */}
         <div className="player-status-bar">
+          <SyncAccountModal
+            session={authSession}
+            progress={progress}
+            syncing={syncing}
+            onAuthSuccess={(newSession, mergedProgress) => {
+              setAuthSession(newSession);
+              saveProgress(mergedProgress);
+              setProgress(mergedProgress);
+            }}
+            onLogout={() => setAuthSession(null)}
+            onManualSync={() => triggerCloudSync(progress)}
+          />
           <InstallAppButton />
           <div className="streak-pill" title="連続練習日数">
             <Flame size={16} />

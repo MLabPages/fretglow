@@ -2208,4 +2208,146 @@ kbd {
   color: var(--rock-gold);
 }
 
+/* ================= CLOUD SYNC & AUTH MODAL ================= */
+.sync-account-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #e6d5c3;
+  background: linear-gradient(180deg, #211622, #120c13);
+  border: 1px solid rgba(255, 214, 153, 0.25);
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+
+.sync-account-btn:hover {
+  color: #fff;
+  border-color: var(--rock-gold);
+}
+
+.sync-account-btn.is-synced {
+  color: #86efac;
+  border-color: rgba(34, 197, 94, 0.55);
+  background: rgba(34, 197, 94, 0.14);
+  box-shadow: 0 0 14px rgba(34, 197, 94, 0.2);
+}
+
+.sync-modal {
+  position: relative;
+}
+
+.sync-active-orb {
+  background: linear-gradient(135deg, #22c55e, #10b981) !important;
+  box-shadow: 0 0 24px rgba(34, 197, 94, 0.45) !important;
+}
+
+.sync-sub {
+  font-size: 14px;
+  color: #e6d5c3;
+  margin-bottom: 10px;
+}
+
+.sync-sub strong {
+  color: var(--rock-gold);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.sync-desc {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+.auth-mode-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background: #0c080d;
+  padding: 4px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 16px;
+}
+
+.auth-tab {
+  padding: 8px 12px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-secondary);
+  transition: all 0.15s;
+}
+
+.auth-tab.is-active {
+  background: linear-gradient(135deg, #ff2a54, #ff6b00);
+  color: #fff;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  text-align: left;
+}
+
+.auth-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.auth-form label span {
+  font-size: 11px;
+  font-weight: 700;
+  color: #d4a359;
+}
+
+.auth-form input {
+  width: 100%;
+  padding: 11px 13px;
+  border-radius: 9px;
+  background: #0b080c;
+  border: 1px solid rgba(255, 184, 0, 0.3);
+  color: #fff;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+}
+
+.auth-form input:focus {
+  border-color: var(--rock-crimson);
+  box-shadow: 0 0 0 2px rgba(255, 42, 84, 0.25);
+}
+
+.auth-error-box {
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: rgba(255, 42, 84, 0.18);
+  border: 1px solid rgba(255, 42, 84, 0.55);
+  color: #ff9eb2;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.auth-submit-btn {
+  width: 100%;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.spin-icon {
+  animation: spin360 1s linear infinite;
+}
+
+@keyframes spin360 {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+
 

@@ -40,7 +40,9 @@ export const InstallAppButton: React.FC = () => {
 
   if (isInstalled) return null;
 
-  const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isIosChrome = isIos && /CriOS\//i.test(navigator.userAgent);
 
   const handleClick = async () => {
     if (deferredPrompt) {
@@ -79,7 +81,7 @@ export const InstallAppButton: React.FC = () => {
             {isIos ? (
               <ol className="install-steps">
                 <li>
-                  Safari 下部の <strong>共有ボタン <Share size={13} style={{ display: 'inline', verticalAlign: 'middle' }} /></strong> をタップ
+                  {isIosChrome ? 'Chrome のアドレスバー右側の' : 'お使いのブラウザの'} <strong>共有ボタン <Share size={13} style={{ display: 'inline', verticalAlign: 'middle' }} /></strong> をタップ
                 </li>
                 <li>
                   メニューから <strong>「ホーム画面に追加」</strong> を選択
